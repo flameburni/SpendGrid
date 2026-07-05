@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendGrid</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>SpendGrid</h1>
+      <div class="form-section">
+        <form id="expenseForm">
+          <label>Product Name</label>
+          <input id="productNameInput" type="text">
+          <label>Category</label>
+          <select id="categorySelect">
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="clothing">Clothing</option>
+            <option value="utilities">Utilities</option>
+            <option value="tech">Tech</option>
+            <option value="health">Health</option>
+            <option value="education">Education</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="other">Other</option>
+          </select>
+          <label>Quantity</label>
+          <input id="quantityCount" type="number">
+          <label>Price Per Unit</label>
+          <input id="pricePerUnitCount" type="number">
+          <label>Total</label>
+          <input id="totalCount" readonly>
+          <label>Date</label>
+          <input id="date" type="date">
+          <p id="errormsg" style="display: none">Please fill in all the required fields!</p>
+          <button id="submitBtn">Submit</button>
+        </form>
+        <button id="clrBtn">Clear All</button>
+        <button id="summaryBtn">Show Summary</button>
+      </div>
+      <div class="list-section">
+      <ul id="expenseList"></ul>
+      </div>
+      <div class="summary-section" style="display: none" id="summaryWrapper">
+      <h2 id="summaryHeading">Summary</h2>
+      <div id="categorySummary"></div>
+        <canvas id="expenseChart"></canvas>
+      </div>
+      <button id="adviceBtn">Get AI Advice</button>
+      <div id="adviceOutput"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
