@@ -141,7 +141,6 @@ function renderExpenses() {
     groups[date].forEach(function(expense, index) {
       const li = document.createElement("li");
       li.textContent = `${expense.productName} ₦${expense.total.toLocaleString()}`;
-
       const deleteBtn = document.createElement("button");
       deleteBtn.textContent = "Delete";
       deleteBtn.className = "delete-btn";
@@ -261,7 +260,7 @@ adviceBtn.addEventListener("click", async function() {
   await new Promise(resolve => setTimeout(resolve, 50));
 
   try {
-    const response = await fetch("https://expense-tracker-server-production-7d58.up.railway.app/advice", {
+    const response = await fetch("https://expense-tracker-server-vfi1.onrender.com/advice", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({expenses: expenses})
